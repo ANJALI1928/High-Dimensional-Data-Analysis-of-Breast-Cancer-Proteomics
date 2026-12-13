@@ -1,6 +1,8 @@
-# Breast cancer proteomics
+# Breast Cancer Proteomics
 
 MSc research on sparse feature selection in high-dimensional tumour proteomics data. The objective was to identify a smaller, interpretable set of proteins associated with differences between samples when the number of measured features greatly exceeds the sample size.
+
+**Contents:** [Data](#data) · [Methodology](#methodology) · [Original research results](#original-research-results) · [Repository guide](#repository-guide)
 
 ## Data
 
