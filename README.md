@@ -1,57 +1,32 @@
-# High-dimensional breast tumour proteomics
+# Breast cancer proteomics
 
-Exploratory statistical research on candidate protein features using missing-data imputation, sparse dimensionality reduction and robust clustering.
+MSc research on sparse feature selection in high-dimensional tumour proteomics data. The objective was to identify a smaller, interpretable set of proteins associated with differences between samples when the number of measured features greatly exceeds the sample size.
 
-## Research workflow
+## Data
 
-```mermaid
-flowchart TD
- A[Protein expression data] --> B[Variance-normalised KNN imputation]
- B --> C[Sparse PCA]
- C --> D[Robust sparse clustering]
- D --> E[Exploratory evaluation]
-```
+The original analysis involved 42 patients and 8,071 protein measurements, with approximately 40% missing values.
 
-## Reported findings
+## Methodology
 
-The original project notes report 42 patients, 8,071 protein features, approximately 40% missingness, 50 selected features capturing 97% of variance, 24 discriminative proteins and 63% classification accuracy. These are historical reported results, not independently reproduced benchmarks. The variance definition, evaluation split and biological interpretation require verification.
+1. **Missing-data imputation:** variance-normalised K-nearest-neighbour imputation.
+2. **Dimensionality reduction:** sparse principal component analysis to identify a smaller set of informative protein features.
+3. **Clustering:** robust sparse K-means to investigate sample separation and jointly select relevant features.
 
-## Repository navigation
+## Original research results
 
-See [research file map](docs/repository-map.md) for the existing notebooks and R scripts. Original experiments remain in their original locations to avoid breaking relative paths.
+| Quantity | Reported value |
+| --- | ---: |
+| Features selected in sparse PCA analysis | 50 |
+| Reported variance captured | 97% |
+| Proteins selected through robust sparse clustering | 24 |
+| Reported classification accuracy | 63% |
 
-## Reproducibility and limitations
+These figures come from the original project notes. The variance definition and classification evaluation protocol have not been independently reproduced. The selected proteins are exploratory candidates, not validated clinical biomarkers.
 
-The project uses R and Python notebooks. A locked dependency environment and a verified execution order are not yet available. Review data provenance and permissions before reproducing the experiments. Small sample size and substantial missingness limit generalisation. Candidate protein features should not be interpreted as clinically validated biomarkers.
+## Repository guide
 
-## Original project notes
+- [Research file map](docs/repository-map.md): notebooks and R implementations.
+- [Dependency audit](docs/dependency-audit.md): missing inputs and machine-specific paths.
+- [Artifact hygiene](docs/artifact-hygiene.md): handling local research workspace files.
 
-This project presents a pipeline for identifying key protein biomarkers from high-dimensional tumor proteomics data using robust preprocessing, dimensionality reduction, and clustering techniques.
-
-📁 Dataset
-Samples: 42 tumor patients
-
-Features: 8,071 protein expression levels
-
-Missing Data: ~40% of the dataset
-
-🧹 Data Preprocessing
-Applied variance-normalized KNN (var-norm KNN) to impute missing values.
-
-The method considers the variance of each feature during KNN-based restoration, improving imputation quality and downstream analysis reliability.
-
-📉 Dimensionality Reduction
-Used Sparse Principal Component Analysis (Sparse PCA) to reduce dimensionality while preserving interpretability.
-
-Identified 50 key features (biomarkers) that captured 97% of the total variance in the dataset.
-
-🔍 Clustering & Feature Selection
-Implemented Robust Sparse K-means Clustering (RSKC) to perform simultaneous clustering and feature selection.
-
-Isolated 24 discriminative proteins that contributed most to sample separation.
-
-Achieved a 63% classification accuracy, indicating meaningful biological subgroup differentiation.
-
-💡 Objective
-To enable exploratory biomarker discovery in small-sample, high-dimensional omics data by integrating robust imputation, interpretable feature reduction, and sparse clustering.
-
+The R scripts have passed syntax validation. Full reproduction requires the original authorised proteomics data and external statistical implementations described in the dependency audit. The small sample size and substantial missingness limit generalisation.
